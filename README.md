@@ -1,0 +1,22 @@
+
+## STUDENTGRADES
+This project is used by schools to grade students score in a transparent and trust based system, where every teacher can be help accountable for the score he gives a student. 
+
+## Built With
+Solidity
+Foundry
+## ROADMAP 
+Roadmap
+ SMART CONTRACT DEVELOPMENT
+ UNIT TEST DEVELOPMENT
+ ## LOGICS
+ - THE TECHCRUSH ORG ACCOUNT CAN CREATE AND ASSIGN ROLE FOR A TUTOR
+ - THE TECHCRUSH ACCOUNT CAN REMOVE ACCESS ROLE FOR A TUTOR
+ - A TUTOR CAN CREATE A STUDENT 
+ - TUTOR CAN REMOVE A STUDENT
+ - A TUTOR CAN GIVE SCORE TO A STUDENT
+ - STUDENT CAN CHECK HIS OR HER SCORE
+
+## CONTRACTS 
+MANAGING ACCESS OF ACTORS(ORG, TUTOR & STUDENTS)
+MANAGING LOGIC()
