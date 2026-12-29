@@ -20,8 +20,10 @@ contract TechcrushActors {
     address public techCrushORG;
 
     error wrongOrgCaller();
+    error wrongTutor();
     error tutorAdded();
     error tutorRemoved();
+    error wrongScore();
     //array
     address[] public arr_tutors;
     // if the tutors mapping is not returning true, we can fails some logics 
@@ -62,3 +64,10 @@ contract TechcrushActors {
 
     }
 }
+ contract r {
+    
+ }
+
+ contract z {
+    
+ }
