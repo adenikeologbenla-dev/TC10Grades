@@ -1,10 +1,10 @@
-// license 
-// version 
+// license
+// version
 // contract
 // import
 // data types
-    // mapping 
-    // unint etc
+// mapping
+// unint etc
 // modifier
 // errors
 // require
@@ -13,25 +13,25 @@ pragma solidity ^0.8.30;
 
 import {TechcrushActors} from "./TechcrushActor.sol";
 contract TechcrushGrades is TechcrushActors {
-
     error StudentCreatedAlready();
-    // tutor can create a student 
+    error StudentNotFound();
+    // tutor can create a student
     struct Student {
         string name;
         address student;
         uint256 score;
         bool hasPassed;
         bool studentCreated;
-    }    
+    }
 
     uint256 public gradingFunds;
 
-    mapping (address => Student) private studentFiles;
-                // address    | Student files
-                // address 2  | studetn files2 
-    
+    mapping(address => Student) private studentFiles;
+    // address    | Student files
+    // address 2  | studetn files2
+
     // YOU TRYING TO CREATE A Student account
-    // msg.sender is an account that you are using to call a fucntion, an address 
+    // msg.sender is an account that you are using to call a fucntion, an address
     // msg.value is the amount you are paying in ether to a contract for a trasaction, in number(UINT256)
     function createStudent(
         string memory _name,
@@ -43,40 +43,40 @@ contract TechcrushGrades is TechcrushActors {
             revert StudentCreatedAlready();
         }
         // lets saying taking 2 eth
-        // effect 
+        // effect
         studentFiles[_studentAccount] = Student({
             name: _name,
             student: _studentAccount,
             score: 0,
             hasPassed: false,
             studentCreated: true
-
         });
-        //we will add the data to the struct mapping student files 
-        
+        //we will add the data to the struct mapping student files
+
         // interactions
         // take the stuent 2 eth
         gradingFunds = gradingFunds + msg.value;
     }
 
-    /// @notice this is used to record scored by the tutor. 
-
+    /// @notice this is used to record scored by the tutor.
     function recordStudentScores(
         string memory _name,
         address _studentAccount,
-        uint256 _score,
-        bool _hasPassed
+        uint256 _score
     ) public {
         // CHECK
         // it will check that only the tutor can record a student score. it will check this by allowing only the permitted address from the m_tutors mapping
         if (m_tutors[msg.sender] != true) {
             revert wrongTutor();
         }
+        if (!studentFiles[_studentAccount].studentCreated) {
+            revert StudentNotFound();
+        }
         // 2) if the student does not pay 2eth during createStudent function, dont allow tutor to record his score
 
         // check that the tutor can not score a student 0 and cant score a student more than 100
         // ||: OR
-        if (_score <= 0 || _score > 100  ) {
+        if (_score <= 0 || _score > 100) {
             revert wrongScore();
         }
         // if ( _score > 100) {
@@ -89,7 +89,7 @@ contract TechcrushGrades is TechcrushActors {
             name: _name,
             student: _studentAccount,
             score: _score,
-            hasPassed: _hasPassed,
+            hasPassed: _score > 65,
             studentCreated: true
         });
         // assignment
@@ -98,13 +98,33 @@ contract TechcrushGrades is TechcrushActors {
     }
 
     // 3 assignment
-    function viewGrade() public view returns(uint256 scores, bool hasPassed) {
-
+    function viewGrade() public view returns (uint256 scores, bool hasPassed) {
+        return (
+            studentFiles[msg.sender].score,
+            studentFiles[msg.sender].hasPassed
+        );
     }
 
     // also add anymore function into this project
-    
-    function doAdd(uint256 x, uint256 y) public pure returns(uint256) {
-       return (x + y);
+    function updateStudentName(
+        address _studentAccount,
+        string memory _newName
+    ) public {
+        // Check that the caller is a tutor
+        if (m_tutors[msg.sender] != true) {
+            revert wrongTutor();
+        }
+
+        // Check that the student exists
+        if (!studentFiles[_studentAccount].studentCreated) {
+            revert StudentNotFound();
+        }
+
+        // Update the student's name
+        studentFiles[_studentAccount].name = _newName;
+    }
+
+    function doAdd(uint256 x, uint256 y) public pure returns (uint256) {
+        return (x + y);
     }
 }
